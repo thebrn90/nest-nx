@@ -1,0 +1,26 @@
+{
+  "name": "@nest-nx/user-service-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@nest-nx/user-service"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/user-service-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@nest-nx/user-service:build",
+          "@nest-nx/user-service:serve"
+        ]
+      }
+    }
+  }
+}
